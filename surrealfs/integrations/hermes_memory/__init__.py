@@ -113,7 +113,7 @@ LEGACY_MEMORY_DIR = "/memory"
 
 def _machine_user() -> str:
     """The unix account this process runs as -- the fallback `_agent_user` uses."""
-    from .._connect import _machine_user as resolve
+    from surrealfs.integrations._connect import _machine_user as resolve
 
     return resolve()
 
@@ -125,7 +125,7 @@ def _agent_user() -> str:
     provider cannot disagree about who they are -- the answer is now an access
     boundary, not just a path convention.
     """
-    from .._connect import agent_user
+    from surrealfs.integrations._connect import agent_user
 
     return agent_user()
 
